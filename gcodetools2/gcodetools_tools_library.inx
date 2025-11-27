@@ -2,7 +2,7 @@
 
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
     <name>Tools Library</name>
-    <id>ru.cnc-club.filter.gcodetools_tools_library_no_options_no_preferences</id>
+    <id>org.heavymoon.gcodetools_tools_library_no_options_no_preferences</id>
     <param name='active-tab' type="notebook">
 
         <page name='tools_library' gui-text='Tools library'>
@@ -44,7 +44,10 @@ and Russian support forum:
 
 Credits: Nick Drobchenko, Vladimir Kalyaev, John Brooker, Henry Nicolas, Chris Lusby Taylor.
 
-Gcodetools ver. 1.7
+HeavyMoon customized source:
+    https://github.com/HeavyMoon/inkscape-gcodetools
+
+Gcodetools ver. 2.0
 </label>
 
         </page>
@@ -53,7 +56,7 @@ Gcodetools ver. 1.7
     <effect>
         <object-type>path</object-type>
         <effects-menu>
-            <submenu name="Gcodetools"/>
+            <submenu name="Gcodetools2"/>
         </effects-menu>
     </effect>
     <script>

@@ -2,7 +2,7 @@
 
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
     <name>Orientation Points</name>
-    <id>ru.cnc-club.filter.gcodetools_orientation_no_options_no_preferences</id>
+    <id>org.heavymoon.gcodetools_orientation_no_options_no_preferences</id>
     <param name='active-tab' type="notebook">
 
         <page name='orientation' gui-text='Orientation'>
@@ -15,8 +15,8 @@
             <param name="Zsurface" type="float" precision="5" min="-1000" max="1000" gui-text="Z surface:">0</param>
             <param name="Zdepth" type="float" precision="5" min="-1000" max="1000" gui-text="Z depth:">-1</param>
             <param name="unit" type="optiongroup" appearance="combo" gui-text="Units (mm or in):">
-                <option value="G21 (All units in mm)">mm</option>
-                <option value="G20 (All units in inches)">in</option>
+                <option value="G21 ; All units in mm">mm</option>
+                <option value="G20 ; All units in inches">in</option>
             </param>
         </page>
 
@@ -40,7 +40,10 @@ Tutorials, manuals and support can be found at English support forum: http://www
 
 Credits: Nick Drobchenko, Vladimir Kalyaev, John Brooker, Henry Nicolas, Chris Lusby Taylor.
 
-Gcodetools ver. 1.7
+HeavyMoon customized source:
+    https://github.com/HeavyMoon/inkscape-gcodetools
+
+Gcodetools ver. 2.0
       </label>
         </page>
 
@@ -48,7 +51,7 @@ Gcodetools ver. 1.7
     <effect>
         <object-type>path</object-type>
         <effects-menu>
-            <submenu name="Gcodetools"/>
+            <submenu name="Gcodetools2"/>
         </effects-menu>
     </effect>
     <script>
