@@ -15,7 +15,12 @@
             </param>
 
             <param name="path-to-gcode-depth-function" type="string" gui-text="Depth function:">d</param>
-            <param name="path-to-gcode-sort-paths" type="bool" gui-text="Sort paths to reduce rapid distance">true</param>
+            <param name="path-to-gcode-sort-paths" type="optiongroup" appearance="radio" gui-text="Sort algorithm:">
+                <option value="nearest-neighbor">Nearest neighbor(Sort paths to reduce rapid distance)</option>
+                <option value="orderd by id as asc">Orderd by id as ASC</option>
+                <option value="orderd by id as desc">Orderd by id as DESC</option>
+                <option value="default">default</option>
+            </param>
 
             <label xml:space="preserve">
 Biarc interpolation tolerance is the maximum distance between path and its approximation.

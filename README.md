@@ -29,3 +29,4 @@ Apart from this, the same rules as in the main extensions repo apply with respec
 - Comment symbols have been changed from `()` to `;` to support Klipper.
 - Corrects G0x format G code to Gx (G01->G1).
 - Updated the default value for Graffiti in the Tool Library.
+- Added a function to sort gcodes by path id.

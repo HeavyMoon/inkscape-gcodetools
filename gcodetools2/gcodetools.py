@@ -2994,7 +2994,8 @@ class Gcodetools(inkex.EffectExtension):
         add_argument("--biarc-max-split-depth", type=int, default="4", help="Defines maximum depth of splitting while approximating using biarcs.")
         add_argument("--path-to-gcode-order", default="path by path", help="Defines cutting order path by path or layer by layer.")
         add_argument("--path-to-gcode-depth-function", default="zd", help="Path to gcode depth function.")
-        add_argument("--path-to-gcode-sort-paths", type=inkex.Boolean, default=True, help="Sort paths to reduce rapid distance.")
+        #add_argument("--path-to-gcode-sort-paths", type=inkex.Boolean, default=True, help="Sort paths to reduce rapid distance.")
+        add_argument("--path-to-gcode-sort-paths", type=str, default="nearest-neighbor", help="Sort methos of paths")
         add_argument("--comment-gcode", default="", help="Comment Gcode")
         add_argument("--comment-gcode-from-properties", type=inkex.Boolean, default=False, help="Get additional comments from Object Properties")
 
@@ -3822,6 +3823,29 @@ class Gcodetools(inkex.EffectExtension):
 
             return minimal_way
 
+        def sort_curves_by_id(curves, order='asc'):
+            """Sort curves by path ID (path number)"""
+            # Extract path IDs from curves
+            # curves format: [[['path22', depth, comment], [subcurves]], ...]
+            indexed_curves = []
+            for i, curve in enumerate(curves):
+                path_id = curve[0][0]  # Extract 'path22', 'path21', etc.
+                # Extract the numeric part from path ID
+                try:
+                    path_num = int(''.join(filter(str.isdigit, path_id)))
+                except ValueError:
+                    path_num = i
+                indexed_curves.append((path_num, i, path_id))
+
+            # Sort by path number
+            if order == 'asc':
+                indexed_curves.sort(key=lambda x: x[0])  # Ascending order
+            else:
+                indexed_curves.sort(key=lambda x: x[0], reverse=True)  # Descending order
+
+            # Return indices in sorted order
+            return [x[1] for x in indexed_curves]
+
         def sort_lines(lines):
             if len(lines) == 0:
                 return []
@@ -3951,8 +3975,12 @@ class Gcodetools(inkex.EffectExtension):
                     self.options.path_to_gcode_order = 'path by path'
 
                 if self.options.path_to_gcode_order == 'path by path':
-                    if self.options.path_to_gcode_sort_paths:
+                    if self.options.path_to_gcode_sort_paths == 'nearest-neighbor':
                         keys = sort_curves([curve[1] for curve in curves])
+                    elif self.options.path_to_gcode_sort_paths == "orderd by id as asc":
+                        keys = sort_curves_by_id(curves, order='asc')
+                    elif self.options.path_to_gcode_sort_paths == "orderd by id as desc":
+                        keys = sort_curves_by_id(curves, order='desc')
                     else:
                         keys = range(len(curves))
                     for key in keys:
@@ -3979,10 +4007,14 @@ class Gcodetools(inkex.EffectExtension):
                                 curves_.append(curve)
 
                         z = zs - abs(self.tools[layer][0]["depth step"] * (step + 1))
-                        gcode += "\n(Pass at depth {})\n".format(z)
+                        gcode += "\n;; Pass at depth {}\n".format(z)
 
-                        if self.options.path_to_gcode_sort_paths:
+                        if self.options.path_to_gcode_sort_paths == 'nearest-neighbor':
                             keys = sort_curves([curve[1] for curve in curves_])
+                        elif self.options.path_to_gcode_sort_paths == "orderd by id as asc":
+                            keys = sort_curves_by_id(curves_, order='asc')
+                        elif self.options.path_to_gcode_sort_paths == "orderd by id as desc":
+                            keys = sort_curves_by_id(curves_, order='desc')
                         else:
                             keys = range(len(curves_))
                         for key in keys:
